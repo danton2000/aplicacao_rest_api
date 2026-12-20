@@ -1,9 +1,10 @@
+import os
 # Utilizando as libs que foram instaladas com o arquivo Dockerfile
 import requests
 import pymongo
 
 # Conectar ao MongoDB
-mongo_client = pymongo.MongoClient("mongodb://admin:admin@localhost:27017/")
+mongo_client = pymongo.MongoClient(os.getenv('MONGODB_URI', 'mongodb://localhost:27017'))
 mongo_db = mongo_client["pokemon_db"]
 mongo_collection = mongo_db["pokedex"]
 
