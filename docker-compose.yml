@@ -9,7 +9,7 @@ services:
       - "27017:27017"
     volumes:
       - mongodb_data:/data/db
-      
+
   mongo-express:
     container_name: mongodb-express
     image: mongo-express:1.0.0
@@ -26,5 +26,6 @@ services:
       ME_CONFIG_MONGODB_ADMINPASSWORD: ${MONGO_INITDB_ROOT_PASSWORD:-admin}
     links:
       - mongodb
+
 volumes:
   mongodb_data:
